@@ -1,0 +1,331 @@
+:root {
+    --primary-color: #00897b;
+    --primary-hover: #00695c;
+    --secondary-color: #757575;
+    --background-color: #ffffff;
+    --card-background: #ffffff;
+    --text-color: #333333;
+    --border-color: #e0e0e0;
+    --error-color: #d32f2f;
+    --font-family: 'Outfit', sans-serif;
+    --radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    background-image: url('1.jpg.jpeg');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--text-color);
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    /* Dynamic viewport height for mobile browsers */
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* Container — fits exactly on Galaxy A14 (≈412 CSS px wide) */
+.container {
+    width: 100%;
+    max-width: 412px;
+    background: transparent;
+    padding: 80px 18px 20px;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* ===== Pledge Text (below photo) ===== */
+.pledge-text {
+    text-align: center;
+    margin-top: 20px;
+    padding: 18px 8px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.pledge-text h2 {
+    font-size: 18px;
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.pledge-text p {
+    font-size: 13px;
+    color: var(--secondary-color);
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* ===== Form Sections ===== */
+.form-section {
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 14px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: var(--font-family);
+    font-size: 15px;
+    transition: border-color 0.3s;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 137, 123, 0.1);
+}
+
+/* Prevent zoom on input focus for mobile */
+input[type="text"],
+input[type="tel"] {
+    font-size: 16px;
+}
+
+/* ===== Section Header ===== */
+.section-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.section-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+.required {
+    color: var(--error-color);
+    font-weight: bold;
+    margin-left: 3px;
+}
+
+/* ===== Signature ===== */
+.signature-wrapper {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.95);
+    margin-bottom: 8px;
+    position: relative;
+    height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: none;
+    /* Prevent scroll while signing */
+}
+
+.signature-pad {
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.signature-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-clear {
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+    font-family: var(--font-family);
+    padding: 4px 0;
+}
+
+/* ===== Photo Upload ===== */
+.photo-container {
+    width: 100%;
+    height: 220px;
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.85);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.photo-container:active {
+    border-color: var(--primary-color);
+    background-color: rgba(0, 137, 123, 0.05);
+}
+
+.photo-placeholder {
+    text-align: center;
+    color: var(--secondary-color);
+}
+
+.photo-placeholder svg {
+    margin-bottom: 8px;
+    color: var(--primary-color);
+}
+
+.photo-placeholder p {
+    font-size: 13px;
+}
+
+.photo-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    justify-content: center;
+}
+
+/* ===== Buttons ===== */
+.btn-secondary,
+.btn-primary-outline {
+    padding: 9px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-family);
+}
+
+.btn-secondary {
+    background: #888;
+    color: white;
+    border: none;
+}
+
+.btn-secondary:active {
+    background: #666;
+}
+
+.btn-primary-outline {
+    background: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-primary-outline:active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-submit:active {
+    background-color: var(--primary-hover);
+}
+
+.btn-submit:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* ===== Utility ===== */
+.hidden {
+    display: none !important;
+}
+
+/* ===== Loader ===== */
+.loader {
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top: 3px solid #fff;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== Galaxy A14 Specific (≈412px CSS width, 20:9 ratio) ===== */
+/* No media query needed — the base styles ARE the Galaxy A14 styles.
+   But we add a guard for tablets/desktops to keep it centered. */
+@media (min-width: 420px) {
+    body {
+        background-color: #f0f2f5;
+        padding: 20px;
+        align-items: flex-start;
+    }
+
+    .container {
+        border-radius: 16px;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+        min-height: auto;
+        margin: 0 auto;
+    }
+}
